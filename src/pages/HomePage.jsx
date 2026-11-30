@@ -4,7 +4,7 @@ import Hero from '../components/Hero'
 import Vagas from '../components/Vagas'
 import News from '../components/News'
 import Depoimentos from '../components/Depoimentos'
-import { buscarVagas } from '../services/vagasService'
+import { buscarVagas, lerVagasCadastradas } from '../services/vagasService'
 
 function HomePage() {
   const [vagas, setVagas] = useState([])
@@ -16,7 +16,8 @@ function HomePage() {
     async function carregar() {
       try {
         const dados = await buscarVagas()
-        setVagas(dados)
+        // junta as vagas cadastradas (localStorage) com as do vagas.json
+        setVagas([...lerVagasCadastradas(), ...dados])
       } catch {
         setErro('Não foi possível carregar as vagas. Tente novamente mais tarde.')
       } finally {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import VagaCard from '../components/VagaCard'
+import { salvarVaga } from '../services/vagasService'
 
 const MODELOS = ['Remoto', 'Híbrido', 'Presencial']
 const TIPOS = ['Efetivo', 'Estágio', 'Temporário']
@@ -39,7 +40,11 @@ function CadastroPage() {
     }
 
     setErro('')
-    setVagaPublicada({ ...form, id: Date.now(), publicada: 'agora' })
+
+    // id único (milissegundos desde 1970) e "agora" como data, como pede o enunciado
+    const vagaNova = { ...form, id: Date.now(), publicada: 'agora' }
+    salvarVaga(vagaNova) // RF8: fica guardada no localStorage
+    setVagaPublicada(vagaNova)
   }
 
   // depois de publicar: o formulário some e aparece o card da vaga

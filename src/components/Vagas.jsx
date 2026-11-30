@@ -7,6 +7,7 @@ const AREAS = ["Engenharia", "Design", "Gestão"]
 function Vagas({ vagas }) {
   const [tiposMarcados, setTiposMarcados] = useState([])
   const [areasMarcadas, setAreasMarcadas] = useState([])
+  const [busca, setBusca] = useState("")
 
   // marca ou desmarca um item da lista
   function alternar(lista, setLista, valor) {
@@ -20,13 +21,18 @@ function Vagas({ vagas }) {
   function limpar() {
     setTiposMarcados([])
     setAreasMarcadas([])
+    setBusca("")
   }
 
-  // grupo sem nada marcado não filtra
+  // tudo em minúsculas: "DESIGN", "Design" e "design" dão o mesmo resultado
+  const termo = busca.trim().toLowerCase()
+
+  // grupo sem nada marcado não filtra; busca vazia também não filtra
   const vagasFiltradas = vagas.filter((vaga) => {
     const tipoOk = tiposMarcados.length === 0 || tiposMarcados.includes(vaga.tipo)
     const areaOk = areasMarcadas.length === 0 || areasMarcadas.includes(vaga.area)
-    return tipoOk && areaOk
+    const buscaOk = vaga.cargo.toLowerCase().includes(termo)
+    return tipoOk && areaOk && buscaOk
   })
 
   const total = vagasFiltradas.length
@@ -43,6 +49,15 @@ function Vagas({ vagas }) {
           <h2>Últimas Vagas</h2>
           <span>{total} vagas - Atualizado agora</span>
         </div>
+
+        {/* a lista é recalculada a cada letra, porque busca é um estado */}
+        <input
+          type="search"
+          className="vagas__busca"
+          placeholder="Buscar por cargo (ex.: design)"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
 
         {vagasFiltradas.map((vaga) => (
           <VagaCard
